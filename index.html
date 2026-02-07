@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Khusus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Efek bintang di background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        /* Container utama */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Bagian 1: Pilihan Yes/No */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            transition: opacity 0.8s ease;
+            opacity: 0;
+            display: none;
+        }
+        
+        .section.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .title {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b8b, #ffd166);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #a0a0c0;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        
+        /* Kotak pertanyaan */
+        .question-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            max-width: 700px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .question {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #fff;
+            line-height: 1.4;
+        }
+        
+        /* Tombol Yes/No */
+        .choice-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .choice-btn {
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            min-width: 180px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .choice-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .choice-btn:hover::before {
+            left: 100%;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+        }
+        
+        .yes-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.4);
+        }
+        
+        .no-btn {
+            background: linear-gradient(135deg, #f44336, #c62828);
+            color: white;
+        }
+        
+        .no-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(244, 67, 54, 0.4);
+        }
+        
+        /* Bagian 2: Input Nama */
+        .name-input-section {
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+        
+        .input-container {
+            margin: 40px 0;
+        }
+        
+        .input-label {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #ffd166;
+        }
+        
+        .name-input {
+            width: 100%;
+            padding: 20px 25px;
+            font-size: 1.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ff6b8b;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .name-input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+            transform: scale(1.02);
+        }
+        
+        .next-btn {
+            background: linear-gradient(135deg, #2196F3, #0D47A1);
+            color: white;
+            padding: 18px 45px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(33, 150, 243, 0.3);
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(33, 150, 243, 0.5);
+        }
+        
+        /* Bagian 3: Catatan Personal */
+        .note-section {
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .note-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .note-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff6b8b, #ffd166);
+        }
+        
+        .note-title {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: #ffd166;
+            text-align: center;
+        }
+        
+        .note-content {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #e0e0ff;
+            margin-bottom: 20px;
+            white-space: pre-line;
+            font-style: italic;
+        }
+        
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 30px;
+            color: #a0a0c0;
+            font-size: 1.2rem;
+        }
+        
+        /* Tombol navigasi */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        /* Heart animation */
+        .heart-animation {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 24px;
+            opacity: 0;
+            animation: heartFloat 4s linear forwards;
+        }
+        
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .question {
+                font-size: 1.8rem;
+            }
+            
+            .choice-btn {
+                padding: 18px 40px;
+                font-size: 1.5rem;
+                min-width: 150px;
+            }
+            
+            .choice-buttons {
+                gap: 20px;
+            }
+            
+            .note-content {
+                font-size: 1.3rem;
+            }
+        }
+        
+        /* Progress bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #ff6b8b, #ffd166, #4CAF50);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        /* Animasi konfeti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .confetti.yes {
+            background-color: #4CAF50;
+        }
+        
+        .confetti.no {
+            background-color: #f44336;
+        }
+        
+        /* Floating message */
+        .floating-message {
+            position: fixed;
+            background: rgba(255, 107, 139, 0.9);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            z-index: 1001;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: floatMessage 3s ease-in-out;
+        }
+        
+        @keyframes floatMessage {
+            0% {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            20% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            80% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+        }
+        
+        /* Efek hover untuk input */
+        .name-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Animasi untuk section */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section.active {
+            animation: fadeIn 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Efek bintang -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Progress bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <div class="main-container">
+        <!-- Bagian 1: Pilihan Yes/No -->
+        <div class="section active" id="section1">
+            <h1 class="title">Valentine Khusus</h1>
+            <p class="subtitle">gw boleh minta waktunya sebentar aja ga</p>
+            
+            <div class="question-box">
+                <p class="question">Sebelum lanjutin, gw perlu tahu</p>
+                <p class="question">sebentar doang ko</p>
+                
+                <div class="choice-buttons">
+                    <button class="choice-btn yes-btn" id="yesBtn">
+                        <i class="fas fa-heart"></i> Ya, tentu
+                    </button>
+                    <button class="choice-btn no-btn" id="noBtn">
+                        <i class="fas fa-times"></i> Maaf, tidak
+                    </button>
+                </div>
+            </div>
+            
+            <p class="subtitle">Pilihanmu akan menentukan lanjutan percakapan kita...</p>
+        </div>
+        
+        <!-- Bagian 2: Input Nama (Yes) -->
+        <div class="section" id="sectionYesName">
+            <h1 class="title">Senang Mendengarnya!</h1>
+            <p class="subtitle">Sebelum ke pertanyaan selanjutnya, boleh tahu namamu lu?</p>
+            
+            <div class="name-input-section">
+                <div class="input-container">
+                    <label class="input-label">isi dulu lah namanya yg lengkap kalo bisa haha</label>
+                    <input type="text" class="name-input" id="nameInputYes" placeholder="Ketik nama kamu di sini..." maxlength="30">
+                </div>
+                
+                <button class="next-btn" id="nextBtnYes">
+                    <i class="fas fa-arrow-right"></i> Lanjutin
+                </button>
+            </div>
+        </div>
+        
+        <!-- Bagian 2: Input Nama (No) -->
+        <div class="section" id="sectionNoName">
+            <h1 class="title">Gw ngerti... </h1>
+            <p class="subtitle">Tapi sebelum kita pisah, boleh tahu namamu?</p>
+            
+            <div class="name-input-section">
+                <div class="input-container">
+                    <label class="input-label">Siapa nama kamu sebenarnya?</label>
+                    <input type="text" class="name-input" id="nameInputNo" placeholder="Masukkan nama kamu..." maxlength="30">
+                </div>
+                
+                <button class="next-btn" id="nextBtnNo">
+                    <i class="fas fa-arrow-right"></i> Lanjutin
+                </button>
+            </div>
+        </div>
+        
+        <!-- Bagian 3: Catatan (Yes) -->
+        <div class="section" id="sectionYesNote">
+            <h1 class="title">Catatan doang ini</h1>
+            <p class="subtitle" id="greetingYes">Untuk [Nama], nanya sebentar aja</p>
+            
+            <div class="note-section">
+                <div class="note-box">
+                    <h2 class="note-title">Jujur dari gw</h2>
+                    <div class="note-content" id="noteContentYes">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                    <div class="signature">- Gw yang peduli sama lu</div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="copyBtnYes">
+                        <i class="fas fa-copy"></i> Salin Pesan
+                    </button>
+                    <button class="nav-btn" id="restartBtn1">
+                        <i class="fas fa-redo"></i> Mulai Lagi
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bagian 3: Catatan (No) -->
+        <div class="section" id="sectionNoNote">
+            <h1 class="title">Pesan Terakhir 🌙</h1>
+            <p class="subtitle" id="greetingNo">Untuk [Nama], thank you</p>
+            
+            <div class="note-section">
+                <div class="note-box">
+                    <h2 class="note-title">Makasih udah jujur</h2>
+                    <div class="note-content" id="noteContentNo">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                    <div class="signature">- Semoga bahagia</div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="copyBtnNo">
+                        <i class="fas fa-copy"></i> Salin Pesan
+                    </button>
+                    <button class="nav-btn" id="restartBtn2">
+                        <i class="fas fa-redo"></i> Mulai Lagi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inisialisasi variabel global
+        let userName = "";
+        let userChoice = ""; // 'yes' atau 'no'
+        
+        // Fungsi untuk membuat bintang
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Posisi acak
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // Ukuran acak
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // Animasi dengan delay acak
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                star.style.animationDuration = `${Math.random() * 3 + 3}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Fungsi untuk membuat animasi hati
+        function createHeartAnimation(x, y) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-animation');
+            heart.innerHTML = '❤️';
+            
+            // Posisi
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            
+            // Warna acak
+            const colors = ['#ff6b8b', '#ffd166', '#4CAF50', '#2196F3', '#9C27B0'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.color = color;
+            
+            // Ukuran acak
+            const size = Math.random() * 30 + 20;
+            heart.style.fontSize = `${size}px`;
+            
+            document.body.appendChild(heart);
+            
+            // Hapus setelah animasi selesai
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+        
+        // Fungsi untuk membuat konfeti
+        function createConfetti(type) {
+            const confettiCount = 50;
+            const color = type === 'yes' ? '#4CAF50' : '#f44336';
+            
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti', type);
+                    
+                    // Posisi acak di atas layar
+                    confetti.style.left = `${Math.random() * 100}%`;
+                    confetti.style.top = `${Math.random() * -20}%`;
+                    
+                    // Ukuran acak
+                    const size = Math.random() * 10 + 5;
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = `${size}px`;
+                    
+                    // Bentuk acak
+                    const shapes = ['circle', 'square'];
+                    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                    if (shape === 'circle') {
+                        confetti.style.borderRadius = '50%';
+                    }
+                    
+                    // Animasi
+                    const duration = Math.random() * 3 + 2;
+                    const delay = Math.random() * 2;
+                    confetti.style.animation = `fallDown ${duration}s linear ${delay}s forwards`;
+                    
+                    // Tambahkan animasi fallDown
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes fallDown {
+                            0% {
+                                transform: translateY(0) rotate(0deg);
+                                opacity: 1;
+                            }
+                            100% {
+                                transform: translateY(100vh) rotate(360deg);
+                                opacity: 0;
+                            }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Hapus setelah animasi selesai
+                    setTimeout(() => {
+                        confetti.remove();
+                        if (style.parentNode) {
+                            style.parentNode.removeChild(style);
+                        }
+                    }, (duration + delay) * 1000);
+                }, i * 50);
+            }
+        }
+        
+        // Fungsi untuk menampilkan pesan melayang
+        function showFloatingMessage(text) {
+            const message = document.createElement('div');
+            message.classList.add('floating-message');
+            message.textContent = text;
+            message.style.left = '50%';
+            message.style.top = '50%';
+            message.style.transform = 'translate(-50%, -50%)';
+            
+            document.body.appendChild(message);
+            
+            // Tampilkan pesan
+            setTimeout(() => {
+                message.style.display = 'block';
+            }, 10);
+            
+            // Hapus setelah animasi selesai
+            setTimeout(() => {
+                message.remove();
+            }, 3000);
+        }
+        
+        // Fungsi untuk berpindah section
+        function goToSection(sectionId) {
+            console.log("Pindah ke section:", sectionId);
+            
+            // Sembunyikan semua section
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Tampilkan section yang dipilih
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                
+                // Update progress bar
+                updateProgressBar(sectionId);
+                
+                // Scroll ke atas
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                console.error("Section tidak ditemukan:", sectionId);
+            }
+        }
+        
+        // Fungsi untuk update progress bar
+        function updateProgressBar(sectionId) {
+            const progressBar = document.getElementById('progressBar');
+            let progress = 0;
+            
+            switch(sectionId) {
+                case 'section1':
+                    progress = 0;
+                    break;
+                case 'sectionYesName':
+                case 'sectionNoName':
+                    progress = 33;
+                    break;
+                case 'sectionYesNote':
+                case 'sectionNoNote':
+                    progress = 100;
+                    break;
+            }
+            
+            progressBar.style.width = `${progress}%`;
+        }
+        
+        // Fungsi untuk generate catatan berdasarkan pilihan
+        function generateNote(choice, name) {
+            let noteContent = "";
+            let greeting = "";
+            
+            if (choice === 'yes') {
+                greeting = `Untuk ${name}, dari hati yang paling dalam...`;
+                
+                // PESAN YANG SUDAH DIUBAH
+                noteContent = `Boleh ketemu sebentar aja ga bentar doang ko, gw harap si lu bisa terima ini ya dan gw juga ga begitu berharap lebih dengan ekspetasi kalopun diterima gw memperbaiki diri gw dlu.`;
+            } else {
+                greeting = `Untuk ${name}, dengan ikhlas...`;
+                
+                noteContent = `Yaudah lah, gw juga tidak begitu berharap lebih. gw mengerti bahwa setiap orang punya pilihan dan perasaan masing-masing. Mungkin memang belum waktunya untuk kita.
+
+Aku harap kita tetap bisa berteman dengan baik.`;
+            }
+            
+            return { noteContent, greeting };
+        }
+        
+        // Fungsi untuk restart aplikasi
+        function restartApp() {
+            // Reset semua input
+            document.getElementById('nameInputYes').value = '';
+            document.getElementById('nameInputNo').value = '';
+            
+            // Reset variabel
+            userName = "";
+            userChoice = "";
+            
+            // Kembali ke section awal
+            goToSection('section1');
+        }
+        
+        // Fungsi untuk menyalin pesan
+        function copyMessage() {
+            let messageToCopy = "";
+            
+            if (userChoice === 'yes') {
+                messageToCopy = document.getElementById('noteContentYes').textContent;
+            } else {
+                messageToCopy = document.getElementById('noteContentNo').textContent;
+            }
+            
+            // Tambahkan nama dan signature
+            const fullMessage = `Untuk ${userName},\n\n${messageToCopy}\n\n- Gw yang peduli sama kamu`;
+            
+            // Salin ke clipboard
+            navigator.clipboard.writeText(fullMessage)
+                .then(() => {
+                    showFloatingMessage('Pesan berhasil disalin! 📋');
+                })
+                .catch(err => {
+                    console.error('Gagal menyalin:', err);
+                    showFloatingMessage('Gagal menyalin pesan 😢');
+                });
+        }
+        
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("DOM Loaded");
+            
+            // Buat efek bintang
+            createStars();
+            
+            // Event untuk tombol Yes
+            document.getElementById('yesBtn').addEventListener('click', function() {
+                console.log("Yes button clicked");
+                userChoice = 'yes';
+                createHeartAnimation(100, 100);
+                createConfetti('yes');
+                goToSection('sectionYesName');
+            });
+            
+            // Event untuk tombol No
+            document.getElementById('noBtn').addEventListener('click', function() {
+                console.log("No button clicked");
+                userChoice = 'no';
+                createHeartAnimation(window.innerWidth - 100, 100);
+                createConfetti('no');
+                goToSection('sectionNoName');
+            });
+            
+            // Event untuk tombol lanjut (Yes)
+            document.getElementById('nextBtnYes').addEventListener('click', function() {
+                console.log("Next button clicked (Yes)");
+                userName = document.getElementById('nameInputYes').value.trim();
+                
+                if (userName === "") {
+                    alert("Mohon masukkan nama kamu terlebih dahulu.");
+                    return;
+                }
+                
+                // Generate note
+                const note = generateNote('yes', userName);
+                document.getElementById('noteContentYes').textContent = note.noteContent;
+                document.getElementById('greetingYes').textContent = note.greeting;
+                
+                goToSection('sectionYesNote');
+            });
+            
+            // Event untuk tombol lanjut (No)
+            document.getElementById('nextBtnNo').addEventListener('click', function() {
+                console.log("Next button clicked (No)");
+                userName = document.getElementById('nameInputNo').value.trim();
+                
+                if (userName === "") {
+                    alert("Mohon masukkan nama kamu terlebih dahulu.");
+                    return;
+                }
+                
+                // Generate note
+                const note = generateNote('no', userName);
+                document.getElementById('noteContentNo').textContent = note.noteContent;
+                document.getElementById('greetingNo').textContent = note.greeting;
+                
+                goToSection('sectionNoNote');
+            });
+            
+            // Event untuk tombol salin pesan
+            document.getElementById('copyBtnYes').addEventListener('click', copyMessage);
+            document.getElementById('copyBtnNo').addEventListener('click', copyMessage);
+            
+            // Event untuk tombol restart
+            document.getElementById('restartBtn1').addEventListener('click', restartApp);
+            document.getElementById('restartBtn2').addEventListener('click', restartApp);
+            
+            // Event untuk klik acak yang menghasilkan hati
+            document.addEventListener('click', function(e) {
+                if (Math.random() > 0.7) { // 30% chance
+                    createHeartAnimation(e.clientX, e.clientY);
+                }
+            });
+            
+            // Tambahkan efek ketik untuk input placeholder
+            const nameInputs = document.querySelectorAll('.name-input');
+            nameInputs.forEach(input => {
+                const originalPlaceholder = input.placeholder;
+                let isAnimating = false;
+                
+                input.addEventListener('focus', function() {
+                    if (!isAnimating && this.value === '') {
+                        isAnimating = true;
+                        typePlaceholder(this, originalPlaceholder);
+                    }
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.placeholder = originalPlaceholder;
+                    isAnimating = false;
+                });
+            });
+            
+            // Fungsi efek ketik
+            function typePlaceholder(element, text) {
+                let i = 0;
+                element.placeholder = '';
+                
+                function typeChar() {
+                    if (i < text.length) {
+                        element.placeholder += text.charAt(i);
+                        i++;
+                        setTimeout(typeChar, 50);
+                    }
+                }
+                
+                typeChar();
+            }
+            
+            // Tambahkan musik latar (opsional)
+            function playBackgroundMusic() {
+                try {
+                    // Coba buat audio untuk musik romantis
+                    const audio = new Audio();
+                    audio.volume = 0.2;
+                    audio.loop = true;
+                    
+                    // URL musik romantis
+                    const musicUrls = [
+                        'https://assets.mixkit.co/music/preview/mixkit-romantic-sunset-115.mp3',
+                        'https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3'
+                    ];
+                    
+                    // Pilih musik secara acak
+                    const randomMusic = musicUrls[Math.floor(Math.random() * musicUrls.length)];
+                    audio.src = randomMusic;
+                    
+                    // Coba putar musik
+                    audio.play().catch(e => {
+                        console.log("Autoplay diblokir, user harus interaksi dulu");
+                    });
+                    
+                    // Tambahkan tombol mute/unmute
+                    const musicBtn = document.createElement('button');
+                    musicBtn.innerHTML = '🔊';
+                    musicBtn.style.position = 'fixed';
+                    musicBtn.style.bottom = '20px';
+                    musicBtn.style.right = '20px';
+                    musicBtn.style.zIndex = '1000';
+                    musicBtn.style.background = 'rgba(255,255,255,0.2)';
+                    musicBtn.style.border = 'none';
+                    musicBtn.style.borderRadius = '50%';
+                    musicBtn.style.width = '50px';
+                    musicBtn.style.height = '50px';
+                    musicBtn.style.color = 'white';
+                    musicBtn.style.fontSize = '1.5rem';
+                    musicBtn.style.cursor = 'pointer';
+                    
+                    musicBtn.addEventListener('click', function() {
+                        if (audio.paused) {
+                            audio.play();
+                            musicBtn.innerHTML = '🔊';
+                        } else {
+                            audio.pause();
+                            musicBtn.innerHTML = '🔇';
+                        }
+                    });
+                    
+                    document.body.appendChild(musicBtn);
+                } catch (e) {
+                    console.log("Musik tidak tersedia:", e);
+                }
+            }
+            
+            // Mulai musik setelah user berinteraksi
+            document.addEventListener('click', function initMusic() {
+                playBackgroundMusic();
+                document.removeEventListener('click', initMusic);
+            }, { once: true });
+            
+            // Tambahkan efek typing untuk catatan
+            function typeNote(element, text) {
+                let i = 0;
+                element.textContent = '';
+                
+                function typeChar() {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(typeChar, 30);
+                    }
+                }
+                
+                typeChar();
+            }
+            
+            // Observer untuk memulai efek ketik saat note section aktif
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.attributeName === 'class') {
+                        const target = mutation.target;
+                        if (target.classList.contains('active')) {
+                            if (target.id === 'sectionYesNote' && userChoice === 'yes') {
+                                const noteContent = document.getElementById('noteContentYes');
+                                const note = generateNote('yes', userName);
+                                setTimeout(() => {
+                                    typeNote(noteContent, note.noteContent);
+                                }, 500);
+                            } else if (target.id === 'sectionNoNote' && userChoice === 'no') {
+                                const noteContent = document.getElementById('noteContentNo');
+                                const note = generateNote('no', userName);
+                                setTimeout(() => {
+                                    typeNote(noteContent, note.noteContent);
+                                }, 500);
+                            }
+                        }
+                    }
+                });
+            });
+            
+            // Observe perubahan pada section note
+            const noteSections = [
+                document.getElementById('sectionYesNote'),
+                document.getElementById('sectionNoNote')
+            ];
+            
+            noteSections.forEach(section => {
+                if (section) {
+                    observer.observe(section, { attributes: true });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
